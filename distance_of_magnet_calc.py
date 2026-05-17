@@ -12,6 +12,18 @@ mu_r_steel = 2000 #placeholder value. Will need to calculate/measure later.
 sensor_x_from_clamp = 84
 sensor_z_from_lamellae = 17 
 
+#Helpers
+def cantilever_deflection(x, L, tip_deflection):
+    x = np.asarray(x, dtype=float)
+    xi = x / L
+    return tip_deflection * (1.5 * xi**2 - 0.5 * xi**3)
+
+
+def cantilever_slope(x, L, tip_deflection):
+    x = np.asarray(x, dtype=float)
+    xi = x / L
+    return (tip_deflection / L) * (3.0 * xi - 1.5 * xi**2)
+
 
 #Creates a deformed cantilever given tip deflection.
 def create_cantilever_mesh(lamella_length, 
@@ -30,7 +42,14 @@ def create_cantilever_mesh(lamella_length,
     dx = lamella_length / n_segments
     dy = lamella_width / (ny - 1)
 
-    #We will use Euler-Bernoulli beam theory.
+    vertex_idx = 0
+    vertex_map = {}
+
+    for i in range(nx):
+        x = i * dx 
+        y_deflect = cantilever_deflection(x, lamella_length, tip_deflection)
+        #We need to find the slope to know the orientation of the face later 
+
 
 
 
